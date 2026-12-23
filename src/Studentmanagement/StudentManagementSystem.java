@@ -41,10 +41,37 @@ public class StudentManagementSystem {
         return null;
     }
 
-    // update student
+    // delete  student
+public boolean deleteStudent(int id){
+        for(Student student: students){
+            if(student.getId()==id){
+                students.remove(student);
+                return true;
+            }
+        }
+return false;
+}
 
-
-
+// update student
+    public boolean updateStudent(
+            int id,
+            String name,
+            String email,
+            String course,
+            double marks)
+    {
+        Student student = findStudentById(id);
+        if(student==null){
+            System.out.println("Student not found !");
+return false;
+        }else{
+            student.setName(name);
+            student.setEmail(email);
+            student.setCourse(course);
+            student.setMarks(marks);
+        }
+        return true;
+    }
 
 
 
