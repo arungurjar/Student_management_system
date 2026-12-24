@@ -48,7 +48,8 @@ public class Main {
                    // to consume leftover "\n" always should do after switching nextint() or other to nextLine()
 
                    System.out.println("Enter student Name :");
-                   String name = scanner.nextLine();
+                   String name = validStringName(scanner);
+
                    System.out.println("Enter student Email :");
                    String email = scanner.next();
 
@@ -81,7 +82,7 @@ public class Main {
                    scanner.nextLine();
 
                    System.out.println("Enter new name / press enter for old : ");
-                   String updateName = scanner.nextLine();
+                   String updateName = validStringName(scanner);
 
                    System.out.println("Enter new email / press enter for old : ");
                    String updateEmail = scanner.next();
@@ -160,5 +161,25 @@ public class Main {
                 scanner.nextLine();
             }
         }
+    }
+
+    // method to handle string valid values
+    private static String validStringName(Scanner scanner) {
+
+        while (true) {
+            String name = scanner.nextLine();
+
+            if (name.isEmpty()) {
+                System.out.println("Name can not be empty!");
+            }
+            else if (!name.matches("[a-z,A-Z ]+")) {
+                System.out.println("Enter a valid name.");
+            }
+            else {
+                    System.out.println("Valid name");
+                return name;
+                }
+        }
+
     }
 }
