@@ -1,5 +1,6 @@
 package Studentmanagement;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -40,7 +41,8 @@ public class Main {
                case 1:
                    System.out.println(" 1. ADD STUDENT ");
                    System.out.println("Enter student Id :");
-                   int id = scanner.nextInt();
+                   int id = getValidInt(scanner);         //scanner.nextInt();
+
 
                    scanner.nextLine();
                    // to consume leftover "\n" always should do after switching nextint() or other to nextLine()
@@ -64,7 +66,7 @@ public class Main {
                    System.out.println(" 2. DELETE STUDENT ");
 
                    System.out.println("Enter Student Id : ");
-                   int deleteId = scanner.nextInt();
+                   int deleteId = getValidInt(scanner);         //scanner.nextInt();
                    system.findStudentById(deleteId);
 
                    system.deleteStudent(deleteId);
@@ -74,7 +76,7 @@ public class Main {
                    System.out.println(" 3. UPDATE STUDENT ");
 
                    System.out.println("Enter student Id to be updated : ");
-                   int updateId = scanner.nextInt();
+                   int updateId = getValidInt(scanner);    //scanner.nextInt();
 
                    scanner.nextLine();
 
@@ -120,7 +122,7 @@ public class Main {
                    System.out.println(" 5. FIND STUDENT");
 
                    System.out.println("Enter student Id you wanted to find : ");
-                   int findId = scanner.nextInt();
+                   int findId = getValidInt(scanner);         //scanner.nextInt();
 
                    system.findStudentById(findId);
                    break;
@@ -143,5 +145,20 @@ public class Main {
        }
 
        scanner.close();
+    }
+
+
+
+    // method to handle invalid input int / input mismatch exception
+
+    public static int getValidInt(Scanner scanner){
+        while(true){
+            try{
+                return scanner.nextInt();
+            }catch(InputMismatchException e){
+                System.out.println("Enter a valid integer...");
+                scanner.nextLine();
+            }
+        }
     }
 }
