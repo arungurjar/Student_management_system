@@ -6,6 +6,8 @@ import java.util.List;
 
 public class StudentManagementSystem {
 
+
+
     private List<Student> students = new ArrayList<>();
 
     public static void main(String[] arg) {
@@ -22,6 +24,7 @@ public class StudentManagementSystem {
 
     public void addStudent(Student student) {
         students.add(student);
+        System.out.println("Student is added successfully! ");
     }
 
     // view student
@@ -35,6 +38,7 @@ public class StudentManagementSystem {
     public Student findStudentById(int id) {
         for (Student student : students) {
             if (student.getId() == id) {
+                System.out.println(student);
                 return student;
             }
         }
@@ -46,6 +50,7 @@ public boolean deleteStudent(int id){
         for(Student student: students){
             if(student.getId()==id){
                 students.remove(student);
+                System.out.println("Student deleted successfully! ");
                 return true;
             }
         }
@@ -58,19 +63,29 @@ return false;
             String name,
             String email,
             String course,
-            double marks)
+            Double marks)
     {
         Student student = findStudentById(id);
         if(student==null){
             System.out.println("Student not found !");
 return false;
         }else{
-            student.setName(name);
-            student.setEmail(email);
-            student.setCourse(course);
-            student.setMarks(marks);
+            if(name != null) {
+                student.setName(name);
+            }
+            if(email != null) {
+                student.setEmail(email);
+            }
+            if(course != null) {
+                student.setCourse(course);
+            }
+            if(marks != null) {
+                student.setMarks(marks);
+            }
         }
+        System.out.println("Student details are updated.");
         return true;
+
     }
 
 

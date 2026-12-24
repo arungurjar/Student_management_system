@@ -19,13 +19,129 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Enter your choice");
-        int choice = scanner.nextInt();
+        StudentManagementSystem system = new StudentManagementSystem();
+
 
         boolean running = true;
-       // while(running){
+        while(running) {
+
+            System.out.println("Enter your choice...");
+            int choice ;
+
+            while(!scanner.hasNext()){
+            System.out.println("Invalid input ! Enter a valid number ");
+            scanner.next();
+        }
+        choice = scanner.nextInt();
 
 
 
+           switch(choice){
+               case 1:
+                   System.out.println(" 1. ADD STUDENT ");
+                   System.out.println("Enter student Id :");
+                   int id = scanner.nextInt();
+
+                   scanner.nextLine();
+                   // to consume leftover "\n" always should do after switching nextint() or other to nextLine()
+
+                   System.out.println("Enter student Name :");
+                   String name = scanner.nextLine();
+                   System.out.println("Enter student Email :");
+                   String email = scanner.next();
+
+                   scanner.nextLine();
+                   System.out.println("Enter student Course :");
+                   String course = scanner.nextLine();
+                   System.out.println("Enter student Marks :");
+                   double marks = scanner.nextDouble();
+
+                   Student student = new Student(id,name,email,course,marks);
+                   system.addStudent(student);
+                   break;
+
+               case 2:
+                   System.out.println(" 2. DELETE STUDENT ");
+
+                   System.out.println("Enter Student Id : ");
+                   int deleteId = scanner.nextInt();
+                   system.findStudentById(deleteId);
+
+                   system.deleteStudent(deleteId);
+                   break;
+
+               case 3:
+                   System.out.println(" 3. UPDATE STUDENT ");
+
+                   System.out.println("Enter student Id to be updated : ");
+                   int updateId = scanner.nextInt();
+
+                   scanner.nextLine();
+
+                   System.out.println("Enter new name / press enter for old : ");
+                   String updateName = scanner.nextLine();
+
+                   System.out.println("Enter new email / press enter for old : ");
+                   String updateEmail = scanner.next();
+
+                   System.out.println("Enter new course / press enter for old : ");
+                   String updateCourse = scanner.nextLine();
+
+                   System.out.println("Enter new marks / press enter for old : ");
+                   String marksInput = scanner.nextLine();
+
+                   Double updateMarks = null;
+                   if(!marksInput.isEmpty()){
+                       try {
+                           updateMarks = Double.parseDouble(marksInput);
+                       }catch(NumberFormatException e){
+                           System.out.println("Enter a valid number ! ");
+                       }
+                   }
+
+
+                   system.updateStudent(
+                           updateId,
+                           updateName.isEmpty() ? null : updateName,
+                           updateEmail.isEmpty() ? null :updateEmail,
+                           updateCourse.isEmpty() ? null : updateCourse,
+                           updateMarks
+                   );
+                   break;
+
+               case 4 :
+                   System.out.println(" 4. VIEW ALL STUDENTS ");
+                   system.viewStudent();
+                   System.out.println("All listed students...");
+                   break;
+
+
+               case 5:
+                   System.out.println(" 5. FIND STUDENT");
+
+                   System.out.println("Enter student Id you wanted to find : ");
+                   int findId = scanner.nextInt();
+
+                   system.findStudentById(findId);
+                   break;
+
+
+               case 6:
+                   System.out.println(" 6. Exit");
+
+                   System.out.println("System is exiting...");
+
+                   running = false;
+                   break;
+
+               default:
+                   System.out.println("Invalid choice enter again ! ");
+
+           }
+
+
+       }
+
+       scanner.close();
     }
 }
