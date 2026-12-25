@@ -54,7 +54,7 @@ public class Main {
                    String email ;//    = scanner.next();
                    while(true){
 
-                       email = scanner.next();
+                       email = scanner.nextLine();
                        if(isValidEmail(email)){
                            break;
                        }
@@ -95,14 +95,19 @@ public class Main {
                    String updateName = scanner.nextLine();
 
                    System.out.println("Enter new email / press enter for old : ");
-                   String updateEmail  = scanner.next();
+                   String updateEmail ;// = scanner.next();
 
-                   while(true){
-                       updateEmail = scanner.nextLine();
-                       if(isValidEmail(updateEmail)){
-                           break;
-                       }
-                       System.out.println("Please enter a valid email!");
+                   while(true) {
+
+                           updateEmail = scanner.nextLine();
+                           if(updateEmail.isEmpty()){
+                               break;
+                           }
+                          else if (isValidEmail(updateEmail)) {
+                               break;
+                           }
+                           System.out.println("Please enter a valid email!");
+
                    }
 
                    System.out.println("Enter new course / press enter for old : ");
