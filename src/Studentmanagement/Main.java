@@ -51,13 +51,23 @@ public class Main {
                    String name = validStringName(scanner);
 
                    System.out.println("Enter student Email :");
-                   String email = scanner.next();
+                   String email ;//    = scanner.next();
+                   while(true){
+
+                       email = scanner.next();
+                       if(isValidEmail(email)){
+                           break;
+                       }
+                       System.out.println("Please enter a valid email !");
+                   }
 
                    scanner.nextLine();
                    System.out.println("Enter student Course :");
-                   String course = scanner.nextLine();
+                   String course = validStringName(scanner);
+
                    System.out.println("Enter student Marks :");
-                   double marks = scanner.nextDouble();
+                   double marks = isValidMarks(scanner);
+
 
                    Student student = new Student(id,name,email,course,marks);
                    system.addStudent(student);
@@ -82,10 +92,18 @@ public class Main {
                    scanner.nextLine();
 
                    System.out.println("Enter new name / press enter for old : ");
-                   String updateName = validStringName(scanner);
+                   String updateName = scanner.nextLine();
 
                    System.out.println("Enter new email / press enter for old : ");
-                   String updateEmail = scanner.next();
+                   String updateEmail  = scanner.next();
+
+                   while(true){
+                       updateEmail = scanner.nextLine();
+                       if(isValidEmail(updateEmail)){
+                           break;
+                       }
+                       System.out.println("Please enter a valid email!");
+                   }
 
                    System.out.println("Enter new course / press enter for old : ");
                    String updateCourse = scanner.nextLine();
@@ -94,9 +112,10 @@ public class Main {
                    String marksInput = scanner.nextLine();
 
                    Double updateMarks = null;
-                   if(!marksInput.isEmpty()){
+                   if(!marksInput.isEmpty() ){
                        try {
                            updateMarks = Double.parseDouble(marksInput);
+
                        }catch(NumberFormatException e){
                            System.out.println("Enter a valid number ! ");
                        }
@@ -170,16 +189,42 @@ public class Main {
             String name = scanner.nextLine();
 
             if (name.isEmpty()) {
-                System.out.println("Name can not be empty!");
+                System.out.println("Can not be empty!");
             }
-            else if (!name.matches("[a-z,A-Z ]+")) {
+            else if (!name.matches("[a-zA-Z ]+")) {
                 System.out.println("Enter a valid name.");
             }
             else {
-                    System.out.println("Valid name");
+
                 return name;
                 }
         }
 
     }
+
+
+
+    //method to check a valid email format
+    private static boolean isValidEmail(String email){
+        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
+    }
+
+    //Method for valid marks in range of 1 to 100
+    private static double isValidMarks(Scanner scanner) {
+        double marks;
+        while (true) {
+            try {
+                marks = scanner.nextDouble();
+                if (marks >= 1 && 100 >= marks) {
+                    return marks;
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Invalid ! Enter number(1-100) only.");
+                scanner.next();
+            }
+        }
+    }
+
+
 }
