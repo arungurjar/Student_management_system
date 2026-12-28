@@ -1,5 +1,7 @@
 package Studentmanagement;
 
+import Studentmanagement.model.Student;
+
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package Studentmanagement;
+package Studentmanagement.model;
 
 public class Student {
     private String name ;

@@ -1,5 +1,7 @@
 package Studentmanagement;
 
+import Studentmanagement.model.Student;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -51,7 +53,7 @@ public class Main {
                    String name = validStringName(scanner);
 
                    System.out.println("Enter student Email :");
-                   String email ;//    = scanner.next();
+                   String email ;     //    = scanner.next();
                    while(true){
 
                        email = scanner.nextLine();
