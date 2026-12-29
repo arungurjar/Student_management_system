@@ -1,6 +1,8 @@
 package Studentmanagement;
 
 import Studentmanagement.model.Student;
+import Studentmanagement.repository.studentRepository;
+import Studentmanagement.service.studentService;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -8,6 +10,8 @@ import java.util.Scanner;
 public class Main {
     //operation or main menu
     public static void main(String[] arg){
+        studentRepository repository = new studentRepository();
+        studentService service = new studentService(repository);
 
         System.out.println("╔════════════════════════════════╗");
         System.out.println("║   STUDENT MANAGEMENT SYSTEM    ║");
@@ -72,7 +76,7 @@ public class Main {
 
 
                    Student student = new Student(id,name,email,course,marks);
-                   system.addStudent(student);
+                   service.addStudent(student);
                    break;
 
                case 2:
