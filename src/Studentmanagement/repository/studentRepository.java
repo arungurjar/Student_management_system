@@ -17,6 +17,9 @@ public class studentRepository {
 
 //view all students
     public List<Student> findAll(){
+        for(Student student : students){
+            System.out.println(student);
+        }
         return students;
     }
 
@@ -37,18 +40,19 @@ public class studentRepository {
     public Student findById(int id){
         for(Student student : students){
             if(student.getId() == id){
-
+                System.out.println(student);
                 return student;
             }
         }
         return null;
     }
+
     public static void main(String[] arg){
-      /*  studentRepository repo = new studentRepository();
+        studentRepository repo = new studentRepository();
 
         Student s1 = new Student(101, "Neeru babe", "naru@gmail.com", "Randipana", 120);
         repo.save(s1);
-    */
+   // */
     }
 
 }

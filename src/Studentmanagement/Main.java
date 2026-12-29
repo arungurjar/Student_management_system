@@ -26,8 +26,6 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        StudentManagementSystem system = new StudentManagementSystem();
-
 
         boolean running = true;
         while(running) {
@@ -35,7 +33,7 @@ public class Main {
             System.out.println("Enter your choice...");
             int choice ;
 
-            while(!scanner.hasNext()){
+            while(!scanner.hasNextInt()){
             System.out.println("Invalid input ! Enter a valid number ");
             scanner.next();
         }
@@ -61,18 +59,17 @@ public class Main {
                    while(true){
 
                        email = scanner.nextLine();
-                       if(isValidEmail(email)){
+                       if(service.isValidEmail(email)){
                            break;
                        }
                        System.out.println("Please enter a valid email !");
                    }
 
-                   scanner.nextLine();
                    System.out.println("Enter student Course :");
                    String course = validStringName(scanner);
 
                    System.out.println("Enter student Marks :");
-                   double marks = isValidMarks(scanner);
+                   double marks = studentService.isValidMarks(scanner);
 
 
                    Student student = new Student(newId,name,email,course,marks);
@@ -84,9 +81,9 @@ public class Main {
 
                    System.out.println("Enter Student Id : ");
                    int deleteId = getValidInt(scanner);         //scanner.nextInt();
-                   system.findStudentById(deleteId);
+                   service.findStudentById(deleteId);
 
-                   system.deleteStudent(deleteId);
+                   service.removeStudent(deleteId);
                    break;
 
                case 3:
@@ -109,7 +106,7 @@ public class Main {
                            if(updateEmail.isEmpty()){
                                break;
                            }
-                          else if (isValidEmail(updateEmail)) {
+                          else if (service.isValidEmail(updateEmail)) {
                                break;
                            }
                            System.out.println("Please enter a valid email!");
@@ -123,9 +120,18 @@ public class Main {
                    String marksInput = scanner.nextLine();
 
                    Double updateMarks = null;
-                   if(!marksInput.isEmpty() ){
+                   while(true){
+                   if(marksInput.isBlank() ) {
+                       break;
+                   }
+
                        try {
-                           updateMarks = Double.parseDouble(marksInput);
+                           double marks1 = Double.parseDouble(marksInput);
+                           if(updateMarks >=1 && 100 >= updateMarks){
+                               updateMarks = marks1;
+                               break;
+                           }
+                           System.out.println("Marks must be between 0 and 100. Try again ");
 
                        }catch(NumberFormatException e){
                            System.out.println("Enter a valid number ! ");
@@ -133,7 +139,7 @@ public class Main {
                    }
 
 
-                   system.updateStudent(
+                   service.updateStudent(
                            updateId,
                            updateName.isEmpty() ? null : updateName,
                            updateEmail.isEmpty() ? null :updateEmail,
@@ -144,8 +150,8 @@ public class Main {
 
                case 4 :
                    System.out.println(" 4. VIEW ALL STUDENTS ");
-                   system.viewStudent();
-                   System.out.println("All listed students...");
+                   service.viewAllStudents();
+
                    break;
 
 
@@ -155,7 +161,7 @@ public class Main {
                    System.out.println("Enter student Id you wanted to find : ");
                    int findId = getValidInt(scanner);         //scanner.nextInt();
 
-                   system.findStudentById(findId);
+                   service.findStudentById(findId);
                    break;
 
 
@@ -213,29 +219,6 @@ public class Main {
 
     }
 
-
-
-    //method to check a valid email format
-    private static boolean isValidEmail(String email){
-        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-        return email.matches(emailRegex);
-    }
-
-    //Method for valid marks in range of 1 to 100
-    private static double isValidMarks(Scanner scanner) {
-        double marks;
-        while (true) {
-            try {
-                marks = scanner.nextDouble();
-                if (marks >= 1 && 100 >= marks) {
-                    return marks;
-                }
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid ! Enter number(1-100) only.");
-                scanner.next();
-            }
-        }
-    }
 
 
 }
