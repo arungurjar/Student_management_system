@@ -24,7 +24,7 @@ public class StudentManagementSystem {
     }
     // add student
 
-    public void addStudent(Student student) {
+   public void addStudent(Student student) {
         students.add(student);
         System.out.println("Student is added successfully! ");
     }

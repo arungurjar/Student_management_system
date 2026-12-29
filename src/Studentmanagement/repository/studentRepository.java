@@ -32,7 +32,23 @@ public class studentRepository {
         }
         return false;
     }
+
+    // find student by Id
+    public Student findById(int id){
+        for(Student student : students){
+            if(student.getId() == id){
+
+                return student;
+            }
+        }
+        return null;
+    }
     public static void main(String[] arg){
+      /*  studentRepository repo = new studentRepository();
+
+        Student s1 = new Student(101, "Neeru babe", "naru@gmail.com", "Randipana", 120);
+        repo.save(s1);
+    */
     }
 
 }

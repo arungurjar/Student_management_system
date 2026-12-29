@@ -47,7 +47,7 @@ public class Main {
                case 1:
                    System.out.println(" 1. ADD STUDENT ");
                    System.out.println("Enter student Id :");
-                   int id = getValidInt(scanner);         //scanner.nextInt();
+                   int newId = getValidInt(scanner);         //scanner.nextInt();
 
 
                    scanner.nextLine();
@@ -75,7 +75,7 @@ public class Main {
                    double marks = isValidMarks(scanner);
 
 
-                   Student student = new Student(id,name,email,course,marks);
+                   Student student = new Student(newId,name,email,course,marks);
                    service.addStudent(student);
                    break;
 
